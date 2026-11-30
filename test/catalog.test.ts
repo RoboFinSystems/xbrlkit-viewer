@@ -6,8 +6,10 @@ import {
   type FilerRow,
   fetchFiler,
   filerCatalogUrl,
+  formatBytes,
   loadFilerIndex,
   periodOf,
+  reportDownloads,
   reportFileUrl,
   resetFilerIndex,
   searchFilers,
@@ -103,6 +105,20 @@ describe('reportFileUrl and periodOf', () => {
     expect(reportFileUrl(filing(['tavi', 'holon']))).toBe('https://cdn.example/holon')
     expect(reportFileUrl(filing(['document', 'tavi']))).toBe('https://cdn.example/tavi')
     expect(reportFileUrl(filing(['document']))).toBeNull()
+  })
+
+  it('offers the holon then the Tavi model as downloads, never the document', () => {
+    expect(reportDownloads(filing(['document', 'tavi', 'holon'])).map((r) => r.kind)).toEqual([
+      'holon',
+      'tavi',
+    ])
+    expect(reportDownloads(filing(['document']))).toEqual([])
+  })
+
+  it('sizes a file in KB or MB', () => {
+    expect(formatBytes(840_000)).toBe('840 KB')
+    expect(formatBytes(4_200_000)).toBe('4.2 MB')
+    expect(formatBytes(12)).toBe('1 KB')
   })
 
   it('names the period from the fiscal fields, else the report date', () => {

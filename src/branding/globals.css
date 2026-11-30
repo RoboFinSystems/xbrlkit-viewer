@@ -1158,6 +1158,22 @@ textarea {
   font-size: 0.95rem;
 }
 
+/* The filing's own report files on the CDN (holon, Tavi model), beside the research link. */
+.report-files {
+  display: inline-flex;
+  gap: 0.85rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.report-file-link {
+  white-space: nowrap;
+}
+
+.report-files + .research-link {
+  margin-left: 0;
+}
+
 /* The one line after a rendered SEC filing, pointing at the SEC repository trial. */
 .report-next {
   margin: 0.25rem 0 0.75rem;

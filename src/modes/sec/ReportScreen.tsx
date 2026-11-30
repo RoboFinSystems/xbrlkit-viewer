@@ -6,8 +6,17 @@ import { ResearchIcon } from '../../components/icons'
 import { Spinner } from '../../components/Spinner'
 import { loadDocumentUrl } from '../../report/loadDocument'
 import { SectionedReport } from '../../report/SectionedReport'
-import { type CatalogFiling, type FilerRow, periodOf, reportFileUrl } from '../../sec/catalog'
+import {
+  type CatalogFiling,
+  type FilerRow,
+  formatBytes,
+  periodOf,
+  reportDownloads,
+  reportFileUrl,
+} from '../../sec/catalog'
 import { hasResearchCoverage, researchUrl } from '../../sec/research'
+
+const DOWNLOAD_LABEL = { holon: 'Holon JSON-LD', tavi: 'Tavi JSON' } as const
 
 interface ReportScreenProps {
   filer: FilerRow
@@ -91,6 +100,21 @@ export function ReportScreen({ filer, filing, report, onLoaded, onBack }: Report
         <span className="hint"> · {filer.ticker}</span>
         <span className="hint"> · {filing.form}</span>
         {period ? <span className="hint"> · {period}</span> : null}
+      </span>
+      <span className="report-files">
+        {reportDownloads(filing).map((rep) => (
+          <a
+            key={rep.kind}
+            className="report-file-link"
+            href={rep.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            title={`${rep.name} · ${formatBytes(rep.bytes)}`}
+          >
+            {DOWNLOAD_LABEL[rep.kind as keyof typeof DOWNLOAD_LABEL]}
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        ))}
       </span>
       <a
         className="research-link"
