@@ -152,6 +152,18 @@ export function reportFileUrl(filing: CatalogFiling): string | null {
   )
 }
 
+/** The filing's report files a reader can take away: its holon, then its Tavi model, whichever exist. */
+export function reportDownloads(filing: CatalogFiling): Representation[] {
+  const reps = filing.representations ?? []
+  return (['holon', 'tavi'] as const).flatMap((kind) => reps.find((r) => r.kind === kind) ?? [])
+}
+
+/** `840 KB`, `4.2 MB`. */
+export function formatBytes(bytes: number): string {
+  if (bytes >= 1_000_000) return `${(bytes / 1_000_000).toFixed(1)} MB`
+  return `${Math.max(1, Math.round(bytes / 1_000))} KB`
+}
+
 /** `FY 2025`, `Q2 2026`, or the report date when the fiscal fields are missing. */
 export function periodOf(
   filing: Pick<CatalogFiling, 'fiscal_period' | 'fiscal_year' | 'report_date'>
