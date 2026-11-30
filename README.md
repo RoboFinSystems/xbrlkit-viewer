@@ -12,7 +12,8 @@ A report arrives as a `holon.jsonld` or a `tavi.json`, which is data, not a page
 - **Statements**: the balance sheet, income statement, cash flow, equity and every disclosure section, with a table of contents
 - **Dimensions and notes**: segment and other breakdowns, and the text of the notes, beside the numbers
 - **Fact inspection**: any number's element, period, unit and the calculation it belongs to
-- **AI chat**: ask the report a question; Claude answers by querying the report in your browser, SPARQL over a holon or jq over a Tavi model
+- **AI chat**: ask the report a question; Claude answers by querying the report in your browser, SPARQL over a holon or jq over a Tavi model, and by searching and reading its text: the filing as filed, or the report's own notes
+- **As filed**: a filing's header links its holon, its Tavi model and the document as filed with the SEC
 - **Summary**: a narrative overview of the report on demand
 - **Voice**: summaries and answers read aloud through ElevenLabs
 - **Your own keys**: Anthropic and ElevenLabs keys go in a drawer and stay in your browser; viewing needs none
@@ -68,7 +69,7 @@ The `/mcp`, `/cli` and `/python` pages mirror the commands in the [xbrlkit READM
 
 - **Vite, React 19 and TypeScript**: a single-page app that builds to static files, with no backend at runtime
 - **[`@robosystems/report-components`](https://www.npmjs.com/package/@robosystems/report-components)**: the `holon.jsonld` and `tavi.json` parsers and the statement rendering. This repository is the shell around it: search, file drop, fact inspection, chat, voice
-- **In-browser query**: N3.js and Comunica run SPARQL over a holon; jq compiled to WebAssembly runs over a Tavi model, in a Web Worker with a time limit
+- **In-browser query**: N3.js and Comunica run SPARQL over a holon; jq compiled to WebAssembly runs over a Tavi model, in a Web Worker with a time limit; the text search is xbrlkit's `search_text` and `read_text`, also in a worker with a time limit
 - **AI and voice**: the Anthropic SDK and ElevenLabs, called from the browser with the reader's own keys
 - **Five lanes, no router**: the lane comes from the address (`src/pages/route.ts`) and each lane's title and share text from one table (`src/pages/routeMeta.ts`). The build writes an `index.html` per lane, so crawlers and link previews read each lane's own meta
 

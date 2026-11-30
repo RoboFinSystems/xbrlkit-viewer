@@ -26,6 +26,7 @@ const CORE_DIMENSIONS = new Set([
 const CONCEPTS_LISTED = 40
 const GROUPS_LISTED = 80
 const AXES_LISTED = 25
+const PERIODS_LISTED = 12
 
 /**
  * The concepts, period and group the example programs are written against.
@@ -307,13 +308,18 @@ function periodsPresent(model: TaviModel): string {
   )
   // Newest first, by the interval's end (an instant is its own end).
   const end = (period: string) => period.split('/').pop() ?? period
-  return [...counts.entries()]
+  // The busiest periods are the ones the statements are drawn for; a quarterly
+  // filing carries dozens more that hold one or two facts each.
+  const shown = mostCommon(counts, PERIODS_LISTED)
     .sort(([a], [b]) => {
       const byEnd = end(b).localeCompare(end(a))
       return byEnd !== 0 ? byEnd : b.localeCompare(a)
     })
     .map(([period, n]) => `  - ${period}: ${n} facts`)
-    .join('\n')
+  if (counts.size > PERIODS_LISTED) {
+    shown.push(`  … and ${counts.size - PERIODS_LISTED} more periods with fewer facts.`)
+  }
+  return shown.join('\n')
 }
 
 function unitsPresent(model: TaviModel): string {

@@ -10,6 +10,7 @@ import type { NormalizedReport } from '@robosystems/report-components'
 import type { MouseEvent } from 'react'
 import { useCallback, useState } from 'react'
 import type { ReportSource } from '../ai/source'
+import type { TextOrigin } from '../ai/text/reading'
 import type { Lane } from '../pages/route'
 import { pathForLane } from '../pages/route'
 import { type CatalogFiling, type FilerRow, loadFilerIndex } from '../sec/catalog'
@@ -24,7 +25,12 @@ interface SecModeProps {
   /** The loaded report, owned by `App`. */
   report: NormalizedReport | null
   /** Called when a filing's report parses — with its queryable form for the chat. */
-  onLoaded: (report: NormalizedReport, source: ReportSource, name: string) => void
+  onLoaded: (
+    report: NormalizedReport,
+    source: ReportSource,
+    name: string,
+    origin?: TextOrigin
+  ) => void
   /** Clear the loaded report. */
   onReset: () => void
   /** Move to another lane, for the in-page links to File and MCP. */

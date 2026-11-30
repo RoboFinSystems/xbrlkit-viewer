@@ -2,6 +2,7 @@ import type { NormalizedReport } from '@robosystems/report-components'
 import { reportSections, sliceReportSection } from '@robosystems/report-components'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReportSource } from '../../ai/source'
+import type { TextOrigin } from '../../ai/text/reading'
 import { ResearchIcon } from '../../components/icons'
 import { Spinner } from '../../components/Spinner'
 import { loadDocumentUrl } from '../../report/loadDocument'
@@ -9,6 +10,7 @@ import { SectionedReport } from '../../report/SectionedReport'
 import {
   type CatalogFiling,
   type FilerRow,
+  filedDocument,
   formatBytes,
   periodOf,
   reportDownloads,
@@ -23,7 +25,12 @@ interface ReportScreenProps {
   filing: CatalogFiling
   /** The loaded report, owned by `App`. */
   report: NormalizedReport | null
-  onLoaded: (report: NormalizedReport, source: ReportSource, name: string) => void
+  onLoaded: (
+    report: NormalizedReport,
+    source: ReportSource,
+    name: string,
+    origin?: TextOrigin
+  ) => void
   /** Back to company / filing selection. */
   onBack: () => void
 }
@@ -36,6 +43,8 @@ interface ReportScreenProps {
  */
 export function ReportScreen({ filer, filing, report, onLoaded, onBack }: ReportScreenProps) {
   const url = reportFileUrl(filing)
+  const filed = filedDocument(filing)
+  const documentUrl = filed?.url ?? null
   const name = `${filer.ticker} ${filing.form} ${periodOf(filing)}`.trim()
   // The URL whose report `App` now holds — until it matches, what `App` holds
   // is an earlier report and must not show under this filing's header.
@@ -56,7 +65,7 @@ export function ReportScreen({ filer, filing, report, onLoaded, onBack }: Report
     loadDocumentUrl(url)
       .then(({ report: parsed, source }) => {
         if (cancelled) return
-        onLoaded(parsed, source, name)
+        onLoaded(parsed, source, name, { documentUrl, reportUrl: url })
         setLoadedUrl(url)
       })
       .catch((e: unknown) => {
@@ -66,7 +75,7 @@ export function ReportScreen({ filer, filing, report, onLoaded, onBack }: Report
     return () => {
       cancelled = true
     }
-  }, [url, name, onLoaded])
+  }, [url, documentUrl, name, onLoaded])
 
   useEffect(() => {
     let cancelled = false
@@ -115,6 +124,18 @@ export function ReportScreen({ filer, filing, report, onLoaded, onBack }: Report
             <span aria-hidden="true"> ↗</span>
           </a>
         ))}
+        {filed ? (
+          <a
+            className="report-file-link"
+            href={filed.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            title={`${filed.name} · ${formatBytes(filed.bytes)} · the document as filed with the SEC`}
+          >
+            As filed
+            <span aria-hidden="true"> ↗</span>
+          </a>
+        ) : null}
       </span>
       <a
         className="research-link"

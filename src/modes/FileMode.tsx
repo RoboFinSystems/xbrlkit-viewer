@@ -3,6 +3,7 @@ import { reportSections, sliceReportSection } from '@robosystems/report-componen
 import type { DragEvent } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReportSource } from '../ai/source'
+import type { TextOrigin } from '../ai/text/reading'
 import { Spinner } from '../components/Spinner'
 import { loadDocumentText } from '../report/loadDocument'
 import { SectionedReport } from '../report/SectionedReport'
@@ -16,7 +17,12 @@ interface FileModeProps {
   /** File name of the loaded report — keys the section view so it resets per file. */
   fileName: string | null
   /** Called when a report parses — with the file's queryable form (RDF store or Tavi document) for the chat. */
-  onLoaded: (report: NormalizedReport, source: ReportSource, fileName: string) => void
+  onLoaded: (
+    report: NormalizedReport,
+    source: ReportSource,
+    fileName: string,
+    origin?: TextOrigin
+  ) => void
   /** Clear the loaded report and return to the dropzone. */
   onReset: () => void
 }
@@ -56,10 +62,12 @@ export function FileMode({ report, fileName, onLoaded, onReset }: FileModeProps)
   }, [report])
 
   const loadText = useCallback(
-    async (text: string, name: string) => {
+    async (text: string, name: string, reportUrl?: string) => {
       try {
         const { report: parsed, source } = await loadDocumentText(text)
-        onLoaded(parsed, source, name)
+        // A linked report may sit in a filing folder, beside the document as
+        // filed; a dropped file has only what it carries.
+        onLoaded(parsed, source, name, reportUrl ? { reportUrl } : undefined)
         setError(null)
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e))
@@ -82,7 +90,7 @@ export function FileMode({ report, fileName, onLoaded, onReset }: FileModeProps)
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         return r.text()
       })
-      .then((text) => loadText(text, holonUrlName(url)))
+      .then((text) => loadText(text, holonUrlName(url), url))
       .catch((e) =>
         setError(`Could not load ${url}: ${e instanceof Error ? e.message : String(e)}`)
       )

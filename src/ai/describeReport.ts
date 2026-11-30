@@ -120,6 +120,7 @@ export function exampleQueries(samples: ReportSamples): ReadonlyArray<readonly [
 }
 
 const CONCEPTS_LISTED = 40
+const PERIODS_LISTED = 12
 
 /**
  * The concepts, period and subtotal the example queries are written against.
@@ -222,7 +223,7 @@ export function reportSamples(store: Store): ReportSamples {
 export function describeReport(store: Store): string {
   const samples = reportSamples(store)
   const examples = exampleQueries(samples)
-    .map(([why, query]) => `# ${why}\n${PREFIX_BLOCK}\n${query}`)
+    .map(([why, query]) => `# ${why}\n${query}`)
     .join('\n\n')
 
   // Only claimed when the graph has them: a RoboLedger report's periods carry no
@@ -263,7 +264,8 @@ ${periodsPresent(store)}
 Units present:
 ${unitsPresent(store)}
 
-Example queries (working patterns for this graph — start from these):
+Example queries (working patterns for this graph — start from these, each under the PREFIX
+lines above):
 
 ${examples}`
 }
@@ -397,10 +399,17 @@ function periodsPresent(store: Store): string {
       n: store.countQuads(null, rs('period'), period, null),
     }
   })
-  return rows
+  // The busiest periods are the ones the statements are drawn for; a quarterly
+  // filing carries dozens more that hold one or two facts each.
+  const shown = [...rows]
+    .sort((a, b) => b.n - a.n)
+    .slice(0, PERIODS_LISTED)
     .sort((a, b) => b.end.localeCompare(a.end) || b.start.localeCompare(a.start))
     .map((r) => `  - ${r.when}: ${r.n} facts`)
-    .join('\n')
+  if (rows.length > PERIODS_LISTED) {
+    shown.push(`  … and ${rows.length - PERIODS_LISTED} more periods with fewer facts.`)
+  }
+  return shown.join('\n')
 }
 
 function unitsPresent(store: Store): string {
