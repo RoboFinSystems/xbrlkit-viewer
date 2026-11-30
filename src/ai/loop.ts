@@ -5,14 +5,14 @@
  * an executor + a system prompt) through a bounded loop — the model calls tools,
  * sees errors fed back as is_error results and retries, then answers. The app
  * plugs in a local SPARQL (holon) or jq (Tavi) backend for the report on
- * screen. Neither the provider nor the tool wiring leaks into this file.
+ * screen, with the text tools beside it when the report has text. Neither the provider nor the tool wiring leaks into this file.
  */
 import type { AIMessage, AIProvider, ContentBlock, ToolDef } from './provider'
 
-// Enough for describe → a query → two or three corrections → answer. The
-// filing-ladder harness this mirrors sees ~4 turns per question on the
-// describe-and-one-query hand-offs, with 5 on lookups.
-const MAX_ITERATIONS = 8
+// The filing-ladder harness this mirrors runs with 12 turns: about 4 per
+// question on the describe-and-one-query hand-offs, more when the answer is in
+// the text and takes a search and a few reads to reach.
+const MAX_ITERATIONS = 12
 // Cap tool results fed back so a large result can't blow the context window.
 // filing-ladder's clip; the local tools clip themselves to the same size.
 const MAX_RESULT_CHARS = 60_000
@@ -69,6 +69,8 @@ const TOOL_STATUS: Record<string, string> = {
   describe_model: 'Reading the model',
   run_sparql: 'Querying the report',
   run_jq: 'Querying the model',
+  search_text: 'Searching the text',
+  read_text: 'Reading the text',
 }
 
 export async function runToolLoop(

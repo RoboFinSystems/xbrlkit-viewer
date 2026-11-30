@@ -158,6 +158,11 @@ export function reportDownloads(filing: CatalogFiling): Representation[] {
   return (['holon', 'tavi'] as const).flatMap((kind) => reps.find((r) => r.kind === kind) ?? [])
 }
 
+/** The filing's primary document as filed, when the folder holds a copy. */
+export function filedDocument(filing: CatalogFiling): Representation | null {
+  return (filing.representations ?? []).find((r) => r.kind === 'document') ?? null
+}
+
 /** `840 KB`, `4.2 MB`. */
 export function formatBytes(bytes: number): string {
   if (bytes >= 1_000_000) return `${(bytes / 1_000_000).toFixed(1)} MB`

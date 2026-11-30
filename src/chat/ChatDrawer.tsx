@@ -5,11 +5,14 @@ import remarkGfm from 'remark-gfm'
 import { AnthropicProvider } from '../ai/anthropic'
 import { jqBackend } from '../ai/backends/jq'
 import { sparqlBackend } from '../ai/backends/sparql'
+import { withTextTools } from '../ai/backends/text'
 import { workerJqRunner } from '../ai/jqRunner'
 import { type ChatBackend, runToolLoop } from '../ai/loop'
 import type { AIMessage } from '../ai/provider'
 import { SUMMARY_PROMPT } from '../ai/reportContext'
 import type { ReportSource } from '../ai/source'
+import { expectedScope, loadReading, type TextOrigin } from '../ai/text/reading'
+import { workerTextTools } from '../ai/text/runner'
 import { stripMarkdown } from '../ai/tts'
 import { Spinner } from '../components/Spinner'
 import { usePersistentApiKey } from '../hooks/usePersistentApiKey'
@@ -34,6 +37,8 @@ interface ChatDrawerProps {
   /** The loaded report + its queryable form (RDF store or Tavi document). */
   report: NormalizedReport | null
   source: ReportSource | null
+  /** Where the report came from — decides what text the chat can read. */
+  origin: TextOrigin | null
   /** Open the Keys drawer — where the Anthropic (and other) keys are entered. */
   onOpenSettings: () => void
 }
@@ -43,8 +48,9 @@ const SUMMARY_DISPLAY = 'Give me a business summary of this report.'
 /**
  * The chat drawer — a right-side panel that pushes the content aside. It picks
  * a `ChatBackend` by the loaded report's own form: a holon → SPARQL over the
- * in-memory RDF; a Tavi model → jq over the document in a worker. Both tabs
- * load a report the same way, so the chat never leaves the browser. Keys are
+ * in-memory RDF; a Tavi model → jq over the document in a worker — with
+ * xbrlkit's two text tools beside either one, over the filing as filed or the
+ * report's own text blocks. Everything runs in the browser. Keys are
  * entered in the Keys drawer.
  *
  * One report-aware extra: a one-click business **Summary** on the empty state.
@@ -57,6 +63,7 @@ export function ChatDrawer({
   mode,
   report,
   source,
+  origin,
   onOpenSettings,
 }: ChatDrawerProps) {
   const llm = usePersistentApiKey('llm')
@@ -74,10 +81,18 @@ export function ChatDrawer({
 
   const backend = useMemo<ChatBackend | null>(() => {
     if (!report || !source) return null
-    return source.format === 'holon'
-      ? sparqlBackend(source.store)
-      : jqBackend(source.doc, workerJqRunner(source.text))
-  }, [report, source])
+    const query =
+      source.format === 'holon'
+        ? sparqlBackend(source.store)
+        : jqBackend(source.doc, workerJqRunner(source.text))
+    // The text tools sit beside the query tool whenever the report has text:
+    // the filed document for a filing, the tagged blocks for anything else.
+    const from = origin ?? {}
+    const scope = expectedScope(report, from)
+    if (!scope) return query
+    const text = workerTextTools((onProgress) => loadReading(report, from, onProgress))
+    return withTextTools(query, text, scope)
+  }, [report, source, origin])
 
   // A replaced backend releases what it holds (the jq worker and its document).
   useEffect(() => () => backend?.dispose?.(), [backend])
@@ -151,13 +166,16 @@ export function ChatDrawer({
   const title = 'Ask about this report'
   const canChat = Boolean(provider && backend)
 
-  // Empty-state copy + tap-to-run example questions.
-  const emptyLead =
-    "Ask about this report and get answers read from the report's own figures. Start with a question, or get a quick summary."
+  // Empty-state copy + tap-to-run example questions. A report with text gets
+  // a question only the text answers.
+  const readsText = backend?.tools.some((t) => t.name === 'search_text') ?? false
+  const emptyLead = `Ask about this report and get answers read from ${
+    readsText ? 'its own figures and text' : "the report's own figures"
+  }. Start with a question, or get a quick summary.`
   const examples = [
     'What is total assets?',
     'What was net income?',
-    'How does this year compare to last?',
+    readsText ? 'What are the main risks it describes?' : 'How does this year compare to last?',
   ]
 
   return (

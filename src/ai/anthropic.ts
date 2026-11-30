@@ -94,6 +94,11 @@ export class AnthropicProvider implements AIProvider {
     const res = await this.client.messages.create({
       model,
       max_tokens: params.maxTokens ?? DEFAULT_MAX_TOKENS,
+      // Cache up to the last block sent. Each turn of the tool loop resends
+      // everything before it — the tools, the system prompt, every earlier
+      // tool result — so from the second turn on that prefix is read from the
+      // cache at a tenth of the input price instead of paid for again.
+      cache_control: { type: 'ephemeral' },
       system: params.system,
       messages: toAnthropicMessages(params.messages),
       tools: toAnthropicTools(params.tools),

@@ -1,6 +1,7 @@
 import type { NormalizedReport } from '@robosystems/report-components'
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import type { ReportSource } from './ai/source'
+import type { TextOrigin } from './ai/text/reading'
 import { KeysDrawer } from './chat/KeysDrawer'
 import { BotIcon, GearIcon, GitHubIcon, MoonIcon, SunIcon } from './components/icons'
 import { Spinner } from './components/Spinner'
@@ -62,6 +63,8 @@ export function App() {
   // The loaded file's queryable form (RDF store or Tavi document), for the chat.
   const [source, setSource] = useState<ReportSource | null>(null)
   const [fileName, setFileName] = useState<string | null>(null)
+  // Where the report came from, which decides what text the chat can read.
+  const [origin, setOrigin] = useState<TextOrigin | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
   // Mounts the lazy drawer on first open, then keeps it mounted (state + layout).
   const [chatMounted, setChatMounted] = useState(false)
@@ -97,15 +100,20 @@ export function App() {
     [lane, showLane]
   )
 
-  const onLoaded = useCallback((r: NormalizedReport, s: ReportSource, name: string) => {
-    setReport(r)
-    setSource(s)
-    setFileName(name)
-  }, [])
+  const onLoaded = useCallback(
+    (r: NormalizedReport, s: ReportSource, name: string, from?: TextOrigin) => {
+      setReport(r)
+      setSource(s)
+      setFileName(name)
+      setOrigin(from ?? null)
+    },
+    []
+  )
   const onReset = useCallback(() => {
     setReport(null)
     setSource(null)
     setFileName(null)
+    setOrigin(null)
   }, [])
   // "Load another" from a report opened by `/?url=` lands on the File lane's own
   // address, without the link, so a reload shows the dropzone rather than the report.
@@ -284,6 +292,7 @@ export function App() {
               mode={viewerLane}
               report={report}
               source={source}
+              origin={origin}
               onOpenSettings={openSettings}
             />
           </Suspense>
