@@ -9,9 +9,12 @@ import {
   SERVE_HTTP,
   SERVE_HTTP_WITH_IDENTITY,
   SERVE_README,
+  SKILLS_ADD,
+  SKILLS_CLI,
   UV_INSTALL,
   XBRLKIT_PYPI,
   XBRLKIT_REPO,
+  XBRLKIT_SKILLS,
 } from './mcpRecipes'
 import { pathForLane, type Lane } from './route'
 
@@ -91,6 +94,24 @@ export function McpPage({ onNavigate }: { onNavigate: (lane: Lane) => void }) {
           It is listed in the Official MCP Registry as <code>{REGISTRY_NAME}</code>. A client that
           reads the registry installs it from there and composes the command itself.
         </p>
+      </section>
+
+      <section>
+        <h3>Add the skills</h3>
+        <p>
+          The package&apos;s repository also carries{' '}
+          <a href={XBRLKIT_SKILLS} target="_blank" rel="noreferrer noopener">
+            agent skills
+          </a>
+          : instructions an assistant loads when the job comes up, such as connecting the server or
+          loading a results filing from India&apos;s National Stock Exchange. The open{' '}
+          <a href={SKILLS_CLI} target="_blank" rel="noreferrer noopener">
+            skills
+          </a>{' '}
+          CLI installs them into Claude Code, Cursor, Codex and other agents. They are instructions
+          only; the server is connected as above.
+        </p>
+        <CodeBlock label="Terminal" code={SKILLS_ADD} />
       </section>
 
       <section>

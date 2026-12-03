@@ -15,6 +15,11 @@ export const SERVE_README =
 export const XBRLKIT_REPO = 'https://github.com/RoboFinSystems/xbrlkit'
 export const XBRLKIT_PYPI = 'https://pypi.org/project/xbrlkit/'
 export const UV_INSTALL = 'https://docs.astral.sh/uv/getting-started/installation/'
+export const XBRLKIT_SKILLS = 'https://github.com/RoboFinSystems/xbrlkit/tree/main/skills'
+export const SKILLS_CLI = 'https://github.com/vercel-labs/skills'
+
+/** The package's agent skills, installed from its repository by the open skills CLI. */
+export const SKILLS_ADD = `npx skills add RoboFinSystems/xbrlkit`
 
 /** Start the server yourself; it listens on loopback. */
 export const SERVE_HTTP = `uvx --from "xbrlkit[mcp]@latest" xbrlkit serve`
