@@ -48,7 +48,7 @@ export const ROUTE_META: Record<Lane, RouteMeta> = {
   python: {
     title: 'xbrlkit: a Python library for parsing SEC and ESEF XBRL filings',
     description:
-      'pip install xbrlkit: parse an SEC 10-K or 10-Q, an ESEF report or a local XBRL filing in Python by ticker, accession, LEI or path, then write it as holon.jsonld, TAVI, xBRL-JSON or a property graph and query it. MIT, runs locally.',
+      'pip install xbrlkit: parse an SEC 10-K or 10-Q, an ESEF report or a local XBRL filing in Python by ticker, accession, LEI or path, then write it as holon.jsonld, Tavi, xBRL-JSON or a property graph and query it. MIT, runs locally.',
   },
 }
 
