@@ -113,7 +113,7 @@ export function McpPage({ onNavigate }: { onNavigate: (lane: Lane) => void }) {
 
       <footer className="local-foot">
         <p>
-          Want the filing itself, as a holon, a TAVI model or a graph on disk, for a script or a
+          Want the filing itself, as a holon, a Tavi model or a graph on disk, for a script or a
           pipeline?{' '}
           <a href={pathForLane('cli')} onClick={toCli}>
             Use the command line

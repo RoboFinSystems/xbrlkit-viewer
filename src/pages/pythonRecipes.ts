@@ -19,7 +19,7 @@ print(model.entity.name, model.filing.form, len(model.facts))`
 export const PY_SERIALIZE = `from xbrlkit.serialize import to_holon, to_tavi_report
 
 holon = to_holon(model)             # holon.jsonld, as a string
-tavi, gaps = to_tavi_report(model)  # the TAVI model, and what it could not carry
+tavi, gaps = to_tavi_report(model)  # the Tavi model, and what it could not carry
 session.close()`
 
 /** Query a holon in memory. */
