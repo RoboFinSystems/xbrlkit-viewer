@@ -69,6 +69,8 @@ export function App() {
   // Mounts the lazy drawer on first open, then keeps it mounted (state + layout).
   const [chatMounted, setChatMounted] = useState(false)
   const [keysOpen, setKeysOpen] = useState(false)
+  // Bumped by the wordmark to remount the SEC lane, which drops its filer and filing.
+  const [homeVisit, setHomeVisit] = useState(0)
   const { theme, toggle: toggleTheme } = useTheme()
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
@@ -125,6 +127,18 @@ export function App() {
     }
   }, [onReset])
 
+  // The wordmark is the way home and the reset: it shows the SEC lane as a first
+  // visit finds it, letting go of the open report, the chosen filer and a `?url=`.
+  const goHome = useCallback(() => {
+    const home = pathForLane('sec')
+    if (window.location.pathname !== home || window.location.search) {
+      window.history.pushState(null, '', home)
+    }
+    onReset()
+    setHomeVisit((n) => n + 1)
+    showLane('sec')
+  }, [onReset, showLane])
+
   // The two right-side drawers share one slot, so opening one closes the other.
   const toggleChat = useCallback(() => {
     setChatMounted(true)
@@ -144,7 +158,19 @@ export function App() {
     <div className="app">
       <header className="app-header">
         <div className="brand">
-          <div className="brand-name">xbrlkit</div>
+          <a
+            className="brand-name"
+            href={pathForLane('sec')}
+            title="Home"
+            onClick={(event) => {
+              // A modified click opens a new tab, as a link should.
+              if (event.metaKey || event.ctrlKey || event.shiftKey) return
+              event.preventDefault()
+              goHome()
+            }}
+          >
+            xbrlkit
+          </a>
         </div>
 
         <div className="header-right">
@@ -245,6 +271,7 @@ export function App() {
               />
             ) : (
               <SecMode
+                key={homeVisit}
                 report={report}
                 onLoaded={onLoaded}
                 onReset={onReset}

@@ -1,3 +1,5 @@
+import { act } from 'react'
+import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it } from 'vitest'
 import { App } from '../src/App'
@@ -73,5 +75,40 @@ describe('the lane an address opens', () => {
       expect(html, path).toMatch(new RegExp(`aria-current="page"[^>]*>${current}<`))
     }
     expect(renderAt('/')).not.toContain('class="local-switch"')
+  })
+})
+
+describe('the wordmark', () => {
+  afterEach(() => {
+    window.history.replaceState(null, '', '/')
+    document.body.innerHTML = ''
+  })
+
+  it('is a link to the apex on every lane', () => {
+    for (const path of ['/', '/file', '/mcp']) {
+      expect(renderAt(path), path).toMatch(/<a class="brand-name" href="\/"[^>]*>xbrlkit<\/a>/)
+    }
+  })
+
+  // The header has no other reset, so the wordmark is it.
+  it('goes home from another lane without a page load', () => {
+    ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+    window.history.replaceState(null, '', '/file')
+    const host = document.body.appendChild(document.createElement('div'))
+    const root = createRoot(host)
+    act(() => root.render(<App />))
+    expect(host.innerHTML).toContain(FILE_DROPZONE)
+
+    const wordmark = host.querySelector<HTMLAnchorElement>('a.brand-name')
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true })
+    act(() => {
+      wordmark?.dispatchEvent(click)
+    })
+
+    expect(click.defaultPrevented).toBe(true)
+    expect(window.location.pathname).toBe('/')
+    expect(host.innerHTML).toContain(SEC_SEARCH)
+    expect(host.innerHTML).not.toContain(FILE_DROPZONE)
+    act(() => root.unmount())
   })
 })
