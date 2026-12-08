@@ -38,7 +38,7 @@ export const ROUTE_META: Record<Lane, RouteMeta> = {
   mcp: {
     title: 'xbrlkit MCP server: read a filing locally in Claude, Cursor or any MCP client',
     description:
-      'Connect Claude, Cursor, VS Code or any other MCP client to xbrlkit serve, the local MCP server that reads an XBRL filing on your machine. Nothing hosted: no account, no key.',
+      'Connect Claude, Cursor, VS Code or any other MCP client to xbrlkit serve, the local MCP server that reads SEC and XBRL filings on your machine: statements, notes, facts and text. Nothing hosted: no account, no key.',
   },
   cli: {
     title: 'xbrlkit CLI: fetch, build and query SEC and XBRL filings from your terminal',

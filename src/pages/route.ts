@@ -7,7 +7,8 @@ import { holonUrlParam } from '../modes/openUrl'
  * `/cli` and `/python` are the local lanes, the pages on running xbrlkit on
  * your own machine, in the order a reader should meet them: connecting an MCP
  * client to `xbrlkit serve`, the command line, the library. They share one
- * segment of the header's switch.
+ * segment of the header's switch, named MCP for the first of them, which it
+ * opens; the other two are a link away on the page.
  *
  * `/?url=…` belongs to no lane's path and must keep working on the apex
  * forever: `xbrlkit view` and the SEC catalog both write that link, and the
