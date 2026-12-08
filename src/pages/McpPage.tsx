@@ -41,9 +41,11 @@ export function McpPage({ onNavigate }: { onNavigate: (lane: Lane) => void }) {
       <header>
         <h1>Read a filing in your own AI client</h1>
         <p>
-          The xbrlkit package is also a local MCP server. <code>xbrlkit serve</code> holds a filing
-          in memory on your machine and exposes it to Claude, Cursor, VS Code or any other MCP
-          client through tools shaped for financial reports. It binds to loopback and takes no
+          The xbrlkit package is also a local MCP server. <code>xbrlkit serve</code> loads filings
+          into memory on your machine and gives Claude, Cursor, VS Code or any other MCP client
+          tools shaped for financial reports: the statements, the notes, what sums to a total, the
+          breakdowns behind a number, and the text. It reads more than annual and quarterly reports:
+          an 8-K with its earnings release, a Form 4, a 13F. It binds to loopback and takes no
           credentials, because nothing off your machine is meant to reach it. Nothing is hosted: no
           account, no key, no index. Every answer is read from the filing on your computer.
         </p>
@@ -123,8 +125,21 @@ export function McpPage({ onNavigate }: { onNavigate: (lane: Lane) => void }) {
             <code>holon.jsonld</code> or <code>tavi.json</code> by path or URL, a RoboLedger report
             included.
           </li>
+          <li>
+            &ldquo;Which 8-Ks this quarter mention a going concern?&rdquo; It searches EDGAR&apos;s
+            full text, and every hit is a filing it can load.
+          </li>
           <li>&ldquo;What does the filing say about revenue recognition?&rdquo;</li>
-          <li>&ldquo;Show me the balance sheet.&rdquo;</li>
+          <li>&ldquo;Show me the balance sheet, and what sums to total assets.&rdquo;</li>
+          <li>
+            &ldquo;What did the earnings release say about guidance?&rdquo; An 8-K loads with its
+            press release, which is where those numbers are.
+          </li>
+          <li>
+            &ldquo;Turn the statements in this PDF into a report.&rdquo; Your client reads the
+            document; the server builds the report a table at a time and checks that each total
+            foots.
+          </li>
           <li>
             &ldquo;Open it in the viewer.&rdquo; The server serves the loaded filing from your
             machine and opens it here, the way <code>xbrlkit view</code> does.

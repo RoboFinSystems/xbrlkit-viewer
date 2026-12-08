@@ -54,11 +54,6 @@ export function App() {
     const initial = currentLane()
     return isLocalLane(initial) ? 'sec' : initial
   })
-  // The last local page, which the header's Local segment returns to.
-  const [localLane, setLocalLane] = useState<LocalLane>(() => {
-    const initial = currentLane()
-    return isLocalLane(initial) ? initial : 'mcp'
-  })
   const [report, setReport] = useState<NormalizedReport | null>(null)
   // The loaded file's queryable form (RDF store or Tavi document), for the chat.
   const [source, setSource] = useState<ReportSource | null>(null)
@@ -76,8 +71,7 @@ export function App() {
 
   const showLane = useCallback((next: Lane) => {
     setLane(next)
-    if (isLocalLane(next)) setLocalLane(next)
-    else setViewerLane(next)
+    if (!isLocalLane(next)) setViewerLane(next)
   }, [])
 
   // Back and Forward move between the lanes like any other pages.
@@ -224,9 +218,9 @@ export function App() {
               type="button"
               role="tab"
               aria-selected={isLocalLane(lane)}
-              onClick={() => navigate(localLane)}
+              onClick={() => navigate('mcp')}
             >
-              Local
+              MCP
             </button>
           </nav>
         </div>

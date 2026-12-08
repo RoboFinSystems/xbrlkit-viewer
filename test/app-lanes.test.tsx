@@ -55,20 +55,20 @@ describe('the lane an address opens', () => {
     expect(renderAt('/python')).toContain(PYTHON_HEADING)
   })
 
-  it('orders the tabs SEC, File, Local', () => {
+  it('orders the tabs SEC, File, MCP', () => {
     const tabs = [...renderAt('/').matchAll(/role="tab"[^>]*>([^<]+)</g)].map((m) => m[1])
-    expect(tabs).toEqual(['SEC', 'File', 'Local'])
+    expect(tabs).toEqual(['SEC', 'File', 'MCP'])
   })
 
-  // MCP, CLI and Python share the header's Local segment and switch between themselves by link.
-  it('selects Local on every local page, with links to all three in order', () => {
+  // MCP, CLI and Python share the header's MCP segment and switch between themselves by link.
+  it('selects MCP on every local page, with links to all three in order', () => {
     for (const [path, current] of [
       ['/mcp', 'MCP'],
       ['/cli', 'CLI'],
       ['/python', 'Python'],
     ]) {
       const html = renderAt(path)
-      expect(html, path).toMatch(/role="tab" aria-selected="true">Local</)
+      expect(html, path).toMatch(/role="tab" aria-selected="true">MCP</)
       const nav = html.match(/<nav class="local-switch"[\s\S]*?<\/nav>/)?.[0] ?? ''
       const links = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
       expect(links, path).toEqual(['/mcp', '/cli', '/python'])
