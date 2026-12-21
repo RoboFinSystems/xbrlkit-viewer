@@ -22,7 +22,7 @@ export function PythonPage({ onNavigate }: { onNavigate: (lane: Lane) => void })
       <header>
         <h1>Read a filing in Python</h1>
         <p>
-          xbrlkit is a Python library on PyPI. It parses an XBRL filing once, an SEC 10-K or 10-Q,
+          xbrlkit is a Python library on PyPI. It parses an XBRL™ filing once, an SEC 10-K or 10-Q,
           an ESEF annual report or a filing package you hold, into one model you can read in code or
           write out as a <code>holon.jsonld</code>, a <code>tavi.json</code>, xBRL-JSON or a
           property graph. It runs on your machine: no account, no key.

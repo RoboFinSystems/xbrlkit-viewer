@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trademarks · xbrlkit</title>
+    <meta name="description" content="Trademark notices for xbrlkit and xbrlkit.com." />
+    <link rel="canonical" href="https://xbrlkit.com/trademarks.html" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <!-- A static page outside the app, so its few styles are here. Colours follow globals.css. -->
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-weight: 400;
+        font-display: swap;
+        src: url('/fonts/SpaceGrotesk/SpaceGrotesk-Regular.ttf') format('truetype');
+      }
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+        background: light-dark(#f3f4f6, #111827);
+        color: light-dark(#374151, #d1d5db);
+        font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      a {
+        color: light-dark(#1d4ed8, #93bbfd);
+      }
+    </style>
+    <!-- The pick from the viewer's theme toggle wins over the OS setting, as in index.html. -->
+    <script>
+      try {
+        var stored = localStorage.getItem('holon-viewer:theme')
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.style.colorScheme = stored
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <h1>Trademarks</h1>
+    <p>
+      XBRL™, iXBRL™ and xBRL-JSON™ are trademarks of XBRL International, Inc. All rights reserved.
+      The XBRL™ standards are open and freely licensed by way of the XBRL International License
+      Agreement.
+    </p>
+    <p>
+      xbrlkit is an independent project of RFS LLC. It is not affiliated with, or sponsored or
+      endorsed by, XBRL International.
+    </p>
+    <p><a href="/">Back to xbrlkit</a></p>
+  </body>
+</html>
