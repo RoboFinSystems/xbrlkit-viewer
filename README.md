@@ -1,8 +1,10 @@
 # xbrlkit viewer
 
-**The browser viewer for [xbrlkit](https://github.com/RoboFinSystems/xbrlkit), the XBRL toolkit from [RoboSystems](https://github.com/RoboFinSystems/robosystems), the open-source knowledge graph for finance.** Served at [xbrlkit.com](https://xbrlkit.com): search a public company and read its filing as a rendered report, or open a report file you hold. No sign-up and no backend.
+**The browser viewer for [xbrlkit](https://github.com/RoboFinSystems/xbrlkit), the XBRL™ toolkit from [RoboSystems](https://github.com/RoboFinSystems/robosystems), the open-source knowledge graph for finance.** Served at [xbrlkit.com](https://xbrlkit.com): search a public company and read its filing as a rendered report, or open a report file you hold. No sign-up and no backend.
 
 A report arrives as a `holon.jsonld` or a `tavi.json`, which is data, not a page. The viewer rebuilds the financial statements and notes from it in the browser, and lets you inspect any number or ask questions of the report with AI on your own key. From a terminal, `uvx xbrlkit view NVDA` opens a filing here.
+
+xbrlkit is an independent project, not affiliated with, or sponsored or endorsed by, XBRL International. See [Trademarks](#trademarks).
 
 ## What it does
 
@@ -84,6 +86,12 @@ The `/mcp`, `/cli` and `/python` pages mirror the commands in the [xbrlkit READM
 ## Support
 
 - [Issues](https://github.com/RoboFinSystems/xbrlkit-viewer/issues) · [Discussions](https://github.com/orgs/RoboFinSystems/discussions) · [Projects](https://github.com/orgs/RoboFinSystems/projects)
+
+## Trademarks
+
+XBRL™, iXBRL™ and xBRL-JSON™ are trademarks of XBRL International, Inc. All rights reserved. The XBRL™ standards are open and freely licensed by way of the XBRL International License Agreement.
+
+xbrlkit is an independent project of RFS LLC. It is not affiliated with, or sponsored or endorsed by, XBRL International.
 
 ## License
 

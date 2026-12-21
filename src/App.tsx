@@ -293,6 +293,14 @@ export function App() {
               <GitHubIcon />
               xbrlkit on GitHub
             </a>
+            <a
+              className="app-footer-link"
+              href="/trademarks.html"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Trademarks
+            </a>
           </footer>
         </div>
         {chatMounted ? (

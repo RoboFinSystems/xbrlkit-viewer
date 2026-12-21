@@ -98,7 +98,7 @@ export function SecMode({ report, onLoaded, onReset, onNavigate }: SecModeProps)
         <div>
           <h1>Open any SEC filing</h1>
           <p className="hint">
-            Statements, notes and every tagged number, rebuilt from the filing&apos;s XBRL. Any
+            Statements, notes and every tagged number, rebuilt from the filing&apos;s XBRL™. Any
             listed company&apos;s 10-K, 10-Q, 20-F or 40-F since 2024; search one and open a filing.
           </p>
         </div>
